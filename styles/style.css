@@ -1,16 +1,264 @@
-/* Здесь вы напишете основную часть стилей страницы.
-
-Будьте внимательны! Для корректной работы скриптов на этом сайте нужно, чтобы в HTML некоторые классы были названы особым образом:
-✦ like-icon — для svg-иконки анимированного сердца
-✦ card__like-button — для кнопки Like рядом с иконкой
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ is-liked — для обозначения состояния лайкнутой иконки в виде сердца
-✦ button__text — для обозначения текстового элемента внутри кнопки
-
-*/
-
 .page {
   min-inline-size: 320px;
-  min-block-size: 100dvb;
+  color: var(--color-main);
+  font-family: var(--font-main);
+  font-variation-settings: 'wght' var(--weight-normal);
+  font-size: 18px;
+  background-color: var(--color-background);
+  background-image: var(--background);
+  background-size: cover;
+  background-attachment: fixed;
+}
+.content-width {
+  inline-size: min(var(--content-width), 100%);
+  margin-inline: auto;
+}
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-block-size: 368px;
+  margin-block: 100px;
+  border: 2px solid var(--color-main);
+  background: var(--color-background);
+  font-family: var(--font-accent);
+  text-transform: uppercase;
+}
+.header__logo {
+  font-size: clamp(49px, 4.5vw, 65px);
+}
+.header__title {
+  font-size: clamp(14px, 1.6vw, 23px);
+  font-weight: 400;
+}
+.main {
+  display: grid;
+  justify-items: center;
+  gap: 50px;
+  padding-block-end: 100px;
+}
+.card {
+  inline-size: 100%;
+  border: 2px solid var(--color-main);
+  background: var(--color-background);
+}
+.card__title {
+  padding: 4px 10px;
+  font-size: 18px;
+  font-variation-settings: 'wght' var(--weight-bold);
+  line-height: 1.25;
+}
+.card__picture {
+  position: relative;
+  border-block: 2px solid var(--color-main);
+}
+.card__image {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.card__image_2 {
+  filter: grayscale(.55);
+}
+.card__image_3 {
+  filter: saturate(1.4) hue-rotate(25deg);
+}
+.card__image_4 {
+  filter: sepia(.3);
+}
+.card__image_5 {
+  filter: contrast(1.1) saturate(.75);
+}
+.card__image_6 {
+  filter: sepia(.35) brightness(.9);
+}
+.card__image_7 {
+  filter: blur(2px);
+}
+.card__image_8 {
+  filter: hue-rotate(30deg) contrast(1.1);
+}
+.card__label {
+  position: absolute;
+  inset-block-start: 25px;
+  inset-inline-end: 25px;
+  opacity: .5;
+  color: var(--color-main);
+  font-family: var(--font-accent);
+  font-size: 14px;
+  text-transform: uppercase;
+  mix-blend-mode: hard-light;
+  text-shadow: -1px -1px var(--color-label-stroke), 1px -1px var(--color-label-stroke), -1px 1px var(--color-label-stroke), 1px 1px var(--color-label-stroke);
+}
+@supports (-webkit-text-stroke: 1px white) {
+  .card__label {
+    -webkit-text-stroke: 1px var(--color-label-stroke);
+    text-shadow: none;
+  }
+}
+.card__content {
+  display: grid;
+  gap: 25px;
+  padding: 25px;
+  line-height: 21px;
+}
+.card__actions {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  gap: 4px;
+}
+button {
+  cursor: pointer;
+}
+.button {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--color-main);
+  padding: 0;
+  background: var(--color-background);
+  transition: box-shadow .3s ease;
+}
+.button:focus {
+  outline: none;
+}
+.button:focus-visible {
+  box-shadow: 2px 2px 0 var(--color-main);
+}
+.button::before {
+  position: absolute;
+  inset: 0;
+  background: var(--color-main);
+  content: '';
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .5s ease-in-out;
+}
+.button:hover::before {
+  transform: scaleX(1);
+}
+.button__text, .save-button__icon {
+  position: relative;
+  z-index: 1;
+  color: var(--color-button-text);
+  mix-blend-mode: difference;
+}
+.button__text {
+  font-family: var(--font-accent);
+  font-size: 14px;
+  line-height: .9;
+}
+.card__icon-button {
+  display: grid;
+  place-items: center;
+  inline-size: 39px;
+  block-size: 38px;
+  border: 2px solid transparent;
+  padding: 0;
+  background: transparent;
+  transition: border-color .3s ease;
+}
+.card__icon-button:focus {
+  outline: none;
+}
+.card__icon-button:focus-visible {
+  border-color: var(--color-main);
+}
+.card__like-button {
+  inline-size: 130px;
+  block-size: 38px;
+}
+.like-icon {
+  overflow: visible;
+}
+.like-icon .contour {
+  fill: var(--color-main);
+  transition: fill .1s linear;
+}
+.like-icon .core {
+  fill: transparent;
+  transition: fill .3s linear .03s;
+}
+.like-icon .main-body {
+  fill: transparent;
+  transition: fill .3s linear;
+}
+.like-icon:hover .core {
+  fill: var(--color-main);
+  transition-delay: 0s;
+}
+.like-icon:hover .main-body {
+  fill: var(--color-main);
+  transition-delay: .05s;
+}
+.like-icon:active .core, .like-icon:active .main-body {
+  fill: var(--color-heart);
+}
+.like-icon.is-liked .core, .like-icon.is-liked .main-body {
+  fill: var(--color-heart);
+}
+.like-icon.is-liked .contour {
+  fill: var(--color-heart);
+  transition: fill .3s linear .06s;
+}
+.like-icon .sparks {
+  fill: var(--color-heart);
+  opacity: 0;
+}
+.save-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-block-size: 55px;
+  padding: 15px 20px;
+}
+.dialog {
+  max-inline-size: min(357px, calc(100% - 40px));
+  border: 2px solid var(--color-main);
+  padding: 30px;
+  color: var(--color-main);
+  background: var(--color-background);
+}
+.dialog::backdrop {
+  background: rgb(0 0 0 / .75);
+}
+.dialog__content {
+  display: grid;
+  grid-template-columns: 39px 1fr;
+  align-items: center;
+  gap: 20px;
+  font-family: var(--font-accent);
+  font-size: 14px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.dialog__button {
+  inline-size: 100%;
+  min-block-size: 38px;
+  margin-block-start: 30px;
+}
+@media (width <= 375px) {
+  .header {
+    min-block-size: 327px;
+  }
+  .save-button {
+    flex-direction: column;
+  }
+  .save-button__icon {
+    inline-size: 28px;
+    block-size: 28px;
+  }
+  .card__label {
+    inset-inline-end: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
 }
